@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="VibeConnect - Connect, share and discover amazing moments.">
+    <meta name="theme-color" content="#7655f6">
+
+    <title>VibeConnect | Social Community</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="orbit"></i>
+            </div>
+            <span>Vibe<span class="brand-highlight">Connect</span></span>
+        </div>
+
+        <div class="profile-mini">
+            <img id="sidebarAvatar"
+                 src="https://i.pravatar.cc/100?img=12"
+                 alt="Your profile">
+
+            <div>
+                <h4 id="sidebarUsername">Alex Morgan</h4>
+                <span>@alexmorgan</span>
+            </div>
+
+            <i data-lucide="chevron-down"></i>
+        </div>
+
+        <nav class="main-navigation">
+
+            <p class="nav-heading">MENU</p>
+
+            <a href="#home" class="nav-link active" data-page="home">
+                <i data-lucide="house"></i>
+                <span>Home Feed</span>
+            </a>
+
+            <a href="#explore" class="nav-link" data-page="explore">
+                <i data-lucide="compass"></i>
+                <span>Explore</span>
+            </a>
+
+            <a href="#bookmarks" class="nav-link" data-page="bookmarks">
+                <i data-lucide="bookmark"></i>
+                <span>Bookmarks</span>
+            </a>
+
+            <a href="#notifications" class="nav-link" data-page="notifications">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+                <span class="notification-badge" id="notificationBadge">3</span>
+            </a>
+
+            <a href="#profile" class="nav-link" data-page="profile">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+            <p class="nav-heading community-heading">PERSONAL</p>
+
+            <a href="#following" class="nav-link" data-page="following">
+                <i data-lucide="users"></i>
+                <span>Following</span>
+            </a>
+
+            <a href="#settings" class="nav-link" data-page="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+
+                <h3>Make your vibe shine!</h3>
+                <p>Share your moments and connect with your community.</p>
+
+                <button id="sidebarCreateBtn" class="upgrade-btn">
+                    Create a post
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>VibeConnect © 2026</span>
+                <span>Made to connect.</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="icon-btn mobile-menu"
+                    id="menuToggle"
+                    aria-label="Open menu">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="topbar-title">
+                <h2 id="pageTitle">Home Feed</h2>
+                <p>Discover what's happening around you.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search"
+                           id="globalSearch"
+                           placeholder="Search people, posts...">
+                    <span class="search-shortcut">⌘ K</span>
+                </div>
+
+                <button class="icon-btn theme-btn"
+                        id="themeToggle"
+                        aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button class="icon-btn notification-btn"
+                        id="topNotificationBtn"
+                        aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="top-avatar-btn" id="topProfileBtn">
+                    <img src="https://i.pravatar.cc/100?img=12"
+                         alt="Profile">
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT GRID -->
+        <div class="content-grid">
+
+            <section class="feed-section" id="feedSection">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+                        <span class="welcome-label">
+                            YOUR COMMUNITY, YOUR SPACE
+                        </span>
+
+                        <h1>Share your world.<br>
+                            <span>Find your people.</span>
+                        </h1>
+
+                        <p>
+                            Every moment has a story.
+                            What's yours today?
+                        </p>
+
+                        <button id="bannerCreateBtn" class="primary-btn">
+                            <i data-lucide="plus"></i>
+                            Create a post
+                        </button>
+                    </div>
+
+                    <div class="banner-decoration">
+                        <div class="decoration-circle circle-one"></div>
+                        <div class="decoration-circle circle-two"></div>
+                        <div class="decoration-circle circle-three"></div>
+                        <i data-lucide="orbit"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- STORIES -->
+                <section class="stories-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Stories</h3>
+                            <p>Moments from your community</p>
+                        </div>
+
+                        <button class="text-btn" id="viewStoriesBtn">
+                            View all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="stories-list" id="storiesList">
+
+                        <button class="story-card add-story"
+                                id="addStoryBtn">
+
+                            <div class="story-avatar add-story-avatar">
+                                <i data-lucide="plus"></i>
+                            </div>
+
+                            <span>Your Story</span>
+                        </button>
+
+                        <div class="story-card">
+                            <div class="story-avatar">
+                                <img src="https://i.pravatar.cc/100?img=47"
+                                     alt="Sophia">
+                            </div>
+                            <span>Sophia</span>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-avatar">
+                                <img src="https://i.pravatar.cc/100?img=11"
+                                     alt="Daniel">
+                            </div>
+                            <span>Daniel</span>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-avatar">
+                                <img src="https://i.pravatar.cc/100?img=44"
+                                     alt="Emma">
+                            </div>
+                            <span>Emma</span>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-avatar">
+                                <img src="https://i.pravatar.cc/100?img=13"
+                                     alt="Noah">
+                            </div>
+                            <span>Noah</span>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-avatar">
+                                <img src="https://i.pravatar.cc/100?img=32"
+                                     alt="Olivia">
+                            </div>
+                            <span>Olivia</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CREATE POST -->
+                <section class="quick-post-card">
+
+                    <div class="quick-post-top">
+
+                        <img src="https://i.pravatar.cc/100?img=12"
+                             alt="Your avatar"
+                             class="user-avatar">
+
+                        <button class="post-placeholder" id="openComposerBtn">
+                            What's happening in your world?
+                        </button>
+
+                    </div>
+
+                    <div class="quick-post-actions">
+
+                        <button id="quickPhotoBtn">
+                            <i data-lucide="image"></i>
+                            Photo
+                        </button>
+
+                        <button id="quickFeelingBtn">
+                            <i data-lucide="smile"></i>
+                            Feeling
+                        </button>
+
+                        <button id="quickCreateBtn" class="quick-post-submit">
+                            Create Post
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FEED FILTERS -->
+                <div class="feed-toolbar">
+
+                    <div>
+                        <h3>Community Feed</h3>
+                        <p>See what people are sharing.</p>
+                    </div>
+
+                    <select id="feedFilter" aria-label="Filter posts">
+                        <option value="latest">Latest</option>
+                        <option value="trending">Trending</option>
+                        <option value="following">Following</option>
+                    </select>
+
+                </div>
+
+
+                <!-- POSTS -->
+                <div class="posts-container" id="postsContainer">
+
+                    <!-- JavaScript renders posts here -->
+
+                    <div class="loading-state" id="feedLoading">
+                        <div class="loader"></div>
+                        <p>Loading your community...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- LOAD MORE -->
+                <button class="load-more-btn" id="loadMoreBtn">
+                    Load more posts
+                    <i data-lucide="arrow-down"></i>
+                </button>
+
+            </section>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="right-panel">
+
+                <!-- PROFILE CARD -->
+                <section class="right-card profile-widget">
+
+                    <div class="widget-heading">
+                        <h3>Your Profile</h3>
+
+                        <button class="small-icon-btn"
+                                id="profileSettingsBtn">
+                            <i data-lucide="settings"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-cover"></div>
+
+                    <div class="profile-widget-info">
+
+                        <img src="https://i.pravatar.cc/120?img=12"
+                             alt="Alex Morgan"
+                             class="profile-widget-avatar">
+
+                        <h3 id="widgetUsername">Alex Morgan</h3>
+                        <p>@alexmorgan</p>
+
+                        <span class="profile-bio">
+                            Creating moments and sharing positive vibes ✨
+                        </span>
+
+                    </div>
+
+                    <div class="profile-stats">
+
+                        <div>
+                            <strong id="myPostCount">0</strong>
+                            <span>Posts</span>
+                        </div>
+
+                        <div>
+                            <strong>1.2K</strong>
+                            <span>Followers</span>
+                        </div>
+
+                        <div>
+                            <strong>348</strong>
+                            <span>Following</span>
+                        </div>
+
+                    </div>
+
+                    <button class="outline-btn" id="editProfileBtn">
+                        Edit Profile
+                    </button>
+
+                </section>
+
+
+                <!-- TRENDING -->
+                <section class="right-card trending-widget">
+
+                    <div class="widget-heading">
+                        <h3>Trending Topics</h3>
+
+                        <i data-lucide="trending-up"></i>
+                    </div>
+
+                    <div id="trendingTopics">
+
+                        <button class="trending-topic" data-topic="Technology">
+                            <span class="topic-category">TECHNOLOGY</span>
+                            <strong>#FutureTech</strong>
+                            <small>Explore new ideas</small>
+                        </button>
+
+                        <button class="trending-topic" data-topic="Photography">
+                            <span class="topic-category">CREATIVITY</span>
+                            <strong>#Photography</strong>
+                            <small>Capture your moments</small>
+                        </button>
+
+                        <button class="trending-topic" data-topic="Travel">
+                            <span class="topic-category">LIFESTYLE</span>
+                            <strong>#TravelDiaries</strong>
+                            <small>Discover new places</small>
+                        </button>
+
+                        <button class="trending-topic" data-topic="Fitness">
+                            <span class="topic-category">WELLNESS</span>
+                            <strong>#FitnessJourney</strong>
+                            <small>Celebrate progress</small>
+                        </button>
+
+                    </div>
+
+                    <button class="text-btn full-width" id="exploreTrendingBtn">
+                        Explore trends
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </section>
+
+
+                <!-- SUGGESTED USERS -->
+                <section class="right-card suggestions-widget">
+
+                    <div class="widget-heading">
+                        <h3>People to Follow</h3>
+                        <button class="text-btn" id="viewPeopleBtn">
+                            See all
+                        </button>
+                    </div>
+
+                    <div id="suggestedUsers">
+
+                        <div class="suggested-user">
+                            <img src="https://i.pravatar.cc/100?img=48"
+                                 alt="Mia">
+
+                            <div class="suggested-user-info">
+                                <strong>Mia Johnson</strong>
+                                <span>@miajohnson</span>
+                            </div>
+
+                            <button class="follow-btn"
+                                    data-user="miajohnson">
+                                Follow
+                            </button>
+                        </div>
+
+                        <div class="suggested-user">
+                            <img src="https://i.pravatar.cc/100?img=60"
+                                 alt="Ethan">
+
+                            <div class="suggested-user-info">
+                                <strong>Ethan Wilson</strong>
+                                <span>@ethanw</span>
+                            </div>
+
+                            <button class="follow-btn"
+                                    data-user="ethanw">
+                                Follow
+                            </button>
+                        </div>
+
+                        <div class="suggested-user">
+                            <img src="https://i.pravatar.cc/100?img=49"
+                                 alt="Ava">
+
+                            <div class="suggested-user-info">
+                                <strong>Ava Williams</strong>
+                                <span>@avawilliams</span>
+                            </div>
+
+                            <button class="follow-btn"
+                                    data-user="avawilliams">
+                                Follow
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="right-footer">
+                    <div>
+                        <a href="#about">About</a>
+                        <a href="#privacy">Privacy</a>
+                        <a href="#terms">Terms</a>
+                    </div>
+
+                    <p>© 2026 VibeConnect. All rights reserved.</p>
+                </footer>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE POST MODAL -->
+<div class="modal-overlay" id="postModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <h2>Create a post</h2>
+                <p>Share something with your community.</p>
+            </div>
+
+            <button class="modal-close" data-close="postModal"
+                    aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="postForm">
+
+            <div class="modal-user">
+                <img src="https://i.pravatar.cc/100?img=12"
+                     alt="Your avatar">
+
+                <div>
+                    <strong>Alex Morgan</strong>
+                    <span>Public post</span>
+                </div>
+            </div>
+
+            <textarea id="postText"
+                      maxlength="1000"
+                      placeholder="What's happening in your world?"
+                      required></textarea>
+
+            <div class="image-preview" id="imagePreview"></div>
+
+            <div class="composer-options">
+
+                <label for="postImage" class="composer-option">
+                    <i data-lucide="image"></i>
+                    Add image
+                </label>
+
+                <input type="file"
+                       id="postImage"
+                       accept="image/*"
+                       hidden>
+
+                <button type="button"
+                        id="removeImageBtn"
+                        class="composer-option remove-image-btn">
+                    <i data-lucide="trash-2"></i>
+                    Remove image
+                </button>
+
+                <span id="characterCount">0 / 1000</span>
+
+            </div>
+
+            <button type="submit" class="primary-btn publish-btn"
+                    id="publishPostBtn">
+                Publish Post
+                <i data-lucide="send"></i>
+            </button>
+
+            <p class="form-message" id="postFormMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- COMMENTS MODAL -->
+<div class="modal-overlay" id="commentsModal">
+
+    <div class="modal-card comments-card">
+
+        <div class="modal-header">
+            <div>
+                <h2>Comments</h2>
+                <p>Join the conversation.</p>
+            </div>
+
+            <button class="modal-close"
+                    data-close="commentsModal"
+                    aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="comments-list" id="commentsList"></div>
+
+        <form id="commentForm" class="comment-form">
+
+            <img src="https://i.pravatar.cc/100?img=12"
+                 alt="Your avatar">
+
+            <input type="text"
+                   id="commentInput"
+                   placeholder="Write a comment..."
+                   maxlength="300"
+                   required>
+
+            <button type="submit" aria-label="Send comment">
+                <i data-lucide="send"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION MODAL -->
+<div class="modal-overlay" id="notificationsModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <h2>Notifications</h2>
+                <p>Stay updated with your community.</p>
+            </div>
+
+            <button class="modal-close"
+                    data-close="notificationsModal"
+                    aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div id="notificationsList" class="notifications-list"></div>
+
+        <button class="outline-btn" id="markAllReadBtn">
+            Mark all as read
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <h2>Edit Profile</h2>
+                <p>Customize your profile information.</p>
+            </div>
+
+            <button class="modal-close"
+                    data-close="profileModal"
+                    aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="profileForm">
+
+            <label for="profileName">Display Name</label>
+            <input type="text"
+                   id="profileName"
+                   maxlength="40"
+                   required>
+
+            <label for="profileBio">About You</label>
+            <textarea id="profileBio"
+                      maxlength="160"
+                      placeholder="Tell your community about yourself..."></textarea>
+
+            <label for="profileAvatar">Profile Image URL</label>
+            <input type="url"
+                   id="profileAvatar"
+                   placeholder="https://example.com/image.jpg">
+
+            <button type="submit" class="primary-btn">
+                Save Profile
+            </button>
+
+            <p class="form-message" id="profileFormMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer"
+     aria-live="polite"></div>
+
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
+
+    <a href="#home" class="mobile-nav-link active" data-page="home">
+        <i data-lucide="house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="#explore" class="mobile-nav-link" data-page="explore">
+        <i data-lucide="compass"></i>
+        <span>Explore</span>
+    </a>
+
+    <button id="mobileCreateBtn">
+        <i data-lucide="plus"></i>
+    </button>
+
+    <a href="#notifications"
+       class="mobile-nav-link"
+       data-page="notifications">
+        <i data-lucide="bell"></i>
+        <span>Alerts</span>
+    </a>
+
+    <a href="#profile" class="mobile-nav-link" data-page="profile">
+        <i data-lucide="user-round"></i>
+        <span>Profile</span>
+    </a>
+
+</nav>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
